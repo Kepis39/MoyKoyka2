@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МояКойка — Аренда общежитий в Калининградской области</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Тестовый режим -->
+    <div id="test-mode-modal" class="modal-overlay">
+    <div class="modal-box">
+        <div style="width: 80px; height: 80px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; font-size: 2.5rem;">🔧</div>
+        <h3>Тестовый режим</h3>
+        <p style="color: var(--text-secondary); margin-bottom: 24px;">
+            Сайт МояКойка находится в тестовом режиме.<br>
+            Некоторые функции могут быть недоступны.<br>
+            Спасибо за понимание!
+        </p>
+        <button class="btn-primary btn-block" onclick="dismissTestMode()">Понятно, продолжить</button>
+        <p style="margin-top: 16px; font-size: 0.875rem; color: var(--text-secondary);">или нажмите в любое место экрана</p>
+    </div>
+</div>
+
+    <!-- Уведомления -->
+    <div id="notifications-panel" class="notifications-panel hidden">
+        <div class="notifications-header">
+            <h4>Уведомления</h4>
+            <button onclick="clearAllNotifications()" class="btn-text">Очистить</button>
+        </div>
+        <div id="notifications-list" class="notifications-list"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="main-header">
+        <div class="container header-content">
+            <a href="#home" class="logo">
+                <i class="fa-solid fa-bed"></i>
+                <span>МояКойка</span>
+            </a>
+            <nav class="main-nav" id="main-nav">
+                <a href="#home" class="nav-link">Главная</a>
+                <a href="#search" class="nav-link">Поиск</a>
+                <a href="#favorites" class="nav-link tenant-only hidden">Избранное</a>
+                <a href="#my-room" class="nav-link tenant-only hidden">Моя комната</a>
+                <a href="#my-ads" class="nav-link landlord-only hidden">Мои объявления</a>
+                <a href="#chats" class="nav-link">Чаты</a>
+                <a href="#moderation" class="nav-link moderator-only hidden">Модерация</a>
+            </nav>
+            <div class="header-actions">
+                <button id="theme-toggle" class="icon-btn" title="Сменить тему">
+                    <i class="fa-solid fa-sun" id="theme-icon"></i>
+                </button>
+                <button id="notif-btn" class="icon-btn relative" title="Уведомления" onclick="toggleNotifications()">
+                    <i class="fa-solid fa-bell"></i>
+                    <span id="notif-badge" class="badge hidden">0</span>
+                </button>
+                <div id="auth-buttons">
+                    <a href="#login" class="btn-outline">Войти</a>
+                    <a href="#register" class="btn-primary">Регистрация</a>
+                </div>
+                <div id="user-menu" class="user-menu hidden">
+                    <img id="header-avatar" src="" alt="" class="avatar-small" onclick="toggleDropdown()">
+                    <div id="dropdown-menu" class="dropdown hidden">
+                        <a href="#profile"><i class="fa-solid fa-user"></i> Профиль</a>
+                        <a href="#settings"><i class="fa-solid fa-gear"></i> Настройки</a>
+                        <a href="#identity" class="tenant-only landlord-only"><i class="fa-solid fa-id-card"></i> Верификация</a>
+                        <a href="#friends" class="tenant-only"><i class="fa-solid fa-user-group"></i> Друзья</a>
+                        <a href="#find-friends"><i class="fa-solid fa-magnifying-glass"></i>Поиск друзей</a>
+                       <a href="#friend-requests" style="justify-content: space-between;">
+                       <span style="display: flex; align-items: center; gap: 12px;">
+                       <i class="fa-solid fa-user-plus"></i>Заявки в друзья
+                       </span>
+                       <span class="badge hidden" id="friend-request-badge" style="position: static; margin: 0;">0</span>
+                       </a>
+                        <hr>
+                        <a href="#" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i> Выйти</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="app" class="container"></main>
+
+    <!-- Toast -->
+    <div id="toast" class="toast hidden"></div>
+
+    <script src="js/data.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/router.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
